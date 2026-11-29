@@ -1,11 +1,18 @@
 #include <iostream>
 #include <memory>
-#include <utility>
 
 int main() {
-  std::unique_ptr<int> a = std::make_unique<int>(42);
-  std::unique_ptr<int> b = std::move(a);
 
-  std::cout << "a: " << (a ? "owns something" : "empty") << '\n';
-  std::cout << "b: " << *b << '\n';
+  std::shared_ptr<int> first = std::make_shared<int>(42);
+
+  std::cout << "Value: " << *first << '\n';
+  std::cout << "Owners: " << first.use_count() << '\n';
+
+  std::shared_ptr<int> second = first;
+
+  std::cout << "Owners after copying: " << first.use_count() << '\n';
+
+  std::shared_ptr<int> third = second;
+
+  std::cout << "Owners after another copy: " << first.use_count() << '\n';
 }
