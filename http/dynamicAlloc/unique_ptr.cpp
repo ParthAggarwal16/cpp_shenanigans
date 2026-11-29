@@ -1,9 +1,11 @@
 #include <iostream>
 #include <memory>
+#include <utility>
 
-class Resource {
-public:
-  Resource() { std::cout << "Resource created\n"; }
-  ~Resource() { std::cout << "Resource destroyed\n"; }
-  void use() { std::cout << "Using resource\n"; }
-};
+int main() {
+  std::unique_ptr<int> a = std::make_unique<int>(42);
+  std::unique_ptr<int> b = std::move(a);
+
+  std::cout << "a: " << (a ? "owns something" : "empty") << '\n';
+  std::cout << "b: " << *b << '\n';
+}
