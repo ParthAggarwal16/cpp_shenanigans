@@ -1,32 +1,12 @@
 #include <iostream>
 #include <memory>
-
-class Resource {
-public:
-  Resource() { std::cout << "resource created\n"; }
-
-  ~Resource() { std::cout << "resource destroyed\n"; }
-
-  void use() { std::cout << "Using resource\n"; }
-};
+using namespace std;
 
 int main() {
+  std::shared_ptr<int> first = std::make_shared<int>(42);
+  std::shared_ptr<int> second = first;
 
-  std::shared_ptr<Resource> first = std::make_shared<Resource>();
+  *second = 100;
 
-  {
-    std::shared_ptr<Resource> second = first;
-
-    {
-      std::shared_ptr<Resource> third = second;
-
-      std::cout << "Owners: " << first.use_count() << '\n';
-    }
-
-    std::cout << "After third is destroyed: " << first.use_count() << '\n';
-  }
-
-  std::cout << "After second is destroyed: " << first.use_count() << '\n';
-
-  std::cout << "Main is ending\n";
+  std::cout << *first << '\n';
 }
