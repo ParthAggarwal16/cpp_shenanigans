@@ -3,9 +3,10 @@
 #include <utility>
 
 int main() {
-  std::unique_ptr<int> a = std::make_unique<int>(42);
-  std::unique_ptr<int> b = std::move(a);
+  std::shared_ptr<int> first = std::make_shared<int>(42);
+  std::shared_ptr<int> second = first;
 
-  std::cout << "a: " << (a ? "owns something" : "empty") << '\n';
-  std::cout << "b: " << *b << '\n';
+  *second = 100;
+
+  std::cout << *first << '\n';
 }
