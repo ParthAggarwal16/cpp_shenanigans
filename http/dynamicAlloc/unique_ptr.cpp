@@ -1,34 +1,12 @@
 #include <iostream>
 #include <memory>
-using namespace std;
-
-class ChatRoom;
-
-class User {
-public:
-  std::weak_ptr<ChatRoom> room;
-
-  User() { std::cout << "User created\n"; }
-
-  ~User() { std::cout << "User destroyed\n"; }
-};
-
-class ChatRoom {
-public:
-  std::weak_ptr<User> user;
-
-  ChatRoom() { std::cout << "ChatRoom created\n"; }
-
-  ~ChatRoom() { std::cout << "ChatRoom destroyed\n"; }
-};
+#include <utility>
 
 int main() {
-  auto user = std::make_shared<User>();
-  auto room = std::make_shared<ChatRoom>();
+  std::shared_ptr<int> first = std::make_shared<int>(42);
+  std::shared_ptr<int> second = first;
 
-  user->room = room;
-  room->user = user;
+  *second = 100;
 
-  std::cout << "User owners: " << user.use_count() << '\n';
-  std::cout << "Room owners: " << room.use_count() << '\n';
+  std::cout << *first << '\n';
 }
