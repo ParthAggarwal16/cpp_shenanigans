@@ -11,3 +11,12 @@ public:
 
   ~User() { std::cout << "User destroyed\n"; }
 };
+
+class ChatRoom {
+public:
+  std::shared_ptr<User> user;
+
+  ChatRoom() { std::cout << "ChatRoom created\n"; }
+
+  ~ChatRoom() { std::cout << "ChatRoom destroyed\n"; }
+};
